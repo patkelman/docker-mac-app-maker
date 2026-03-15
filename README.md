@@ -1,4 +1,4 @@
-# Docker App Maker
+# Docker Mac App Maker
 
 Turn any Docker Compose project into a clickable macOS dock app.
 
@@ -7,16 +7,18 @@ No more terminal commands to start your self-hosted apps. Just click the icon in
 ## Features
 
 - **One-click launch** — starts the Docker runtime and container automatically
-- **Auto-stop** — shuts down the container when you close the browser window
+- **Auto-stop** — shuts down the container when you close the browser window (Safari, Chrome, Brave, Arc, Edge, Vivaldi, Opera)
 - **Colima, Docker Desktop, and OrbStack support** — auto-starts your runtime if it's not running
+- **Port conflict detection** — warns you if a port is already in use before starting
 - **Custom icons** — 8 color presets + custom hex colors, 7 icon symbols
+- **Portable** — works on both Apple Silicon and Intel Macs
 - **Zero dependencies** — just bash, python3, and Docker (all pre-installed on macOS)
 
 ## Quick Start
 
 ```bash
-git clone https://github.com/yourusername/docker-app-maker.git
-cd docker-app-maker
+git clone https://github.com/patkelman/docker-mac-app-maker.git
+cd docker-mac-app-maker
 chmod +x setup.sh
 ./setup.sh
 ```
@@ -35,15 +37,24 @@ Then drag the app from `/Applications` to your Dock.
 
 When you click the app:
 1. Checks if your Docker runtime (Colima/Docker Desktop/OrbStack) is running, starts it if not
-2. Starts your Docker Compose services
-3. Waits for the web UI to be ready
-4. Opens a browser window
+2. Checks for port conflicts and warns you if something else is using the port
+3. Starts your Docker Compose services
+4. Waits for the web UI to be ready (accepts any 2xx/3xx response)
+5. Opens a browser window
 
 When you close the browser window:
 1. Stops and removes the Docker containers
 2. Shows a notification confirming shutdown
 
 If the app is already running and you click it again, you get the option to open the browser or stop the app.
+
+## Supported Browsers
+
+Auto-stop (shut down containers when you close the tab) works with:
+- Safari
+- Google Chrome, Brave, Arc, Microsoft Edge, Vivaldi, Opera
+
+For Firefox and other browsers, auto-stop is not available — use the app icon to stop the container manually.
 
 ## Icon Colors
 
